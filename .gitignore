@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Documentos de trabalho (conteúdo pessoal, não vão para o site)
+/CONTEUDO.md
+/REVISAO-TEXTOS.md

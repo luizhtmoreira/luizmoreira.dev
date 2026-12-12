@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfólio — Luiz Henrique Tomaz Moreira
 
-## Getting Started
-
-First, run the development server:
+Três versões do mesmo portfólio, para escolher uma. Mesmo conteúdo, três
+linguagens visuais.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+A raiz (`/`) é só o índice de comparação — não faz parte do portfólio.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Rota | Versão | Conceito |
+|---|---|---|
+| `/v1` | **Instrumentação** | Dark industrial, âmbar de sinal. O site lido como painel de instrumento: hairlines, ticks de medição, numerais grandes. As métricas são o protagonista. IBM Plex Sans / Plex Mono. |
+| `/v2` | **Dossiê** | Editorial impresso em papel quente. Capitular, marginália, regra dupla; cada projeto é um estudo de caso e a decisão técnica vira citação de destaque. Instrument Serif / Newsreader. |
+| `/v3` | **Grafo** | Dark técnico com teal. O hero é um grafo interativo em canvas — nós são projetos e tecnologias, arestas são o que se repete entre eles. Ecoa o trabalho com RAG e GNNs. Bricolage Grotesque / JetBrains Mono. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Conteúdo
 
-## Learn More
+Todo o texto vive em `src/content/profile.ts`, bilíngue (`{ pt, en }`). As três
+versões consomem o mesmo módulo — editar lá muda as três de uma vez. A
+procedência do conteúdo está em `CONTEUDO.md`.
 
-To learn more about Next.js, take a look at the following resources:
+O botão PT/EN no topo de cada versão troca o idioma; a escolha persiste em
+`localStorage` e, na primeira visita, segue o idioma do navegador.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Decisões já tomadas
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Posicionamento de **AI Engineer**, com destaque para Sicoob, Vetor PAS e ContraDito.
+- Sem foto, sem CV para download, sem telefone. Contato por email, GitHub e LinkedIn.
+- PIBIC omitido de propósito.
+- Formatura: 1º semestre de 2029.
 
-## Deploy on Vercel
+## Depois de escolher
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+A versão escolhida vira a raiz do site e as outras duas saem junto com o índice
+de comparação (`src/app/page.tsx`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Pendência
+
+O projeto de **Retinopatia Hipertensiva** só existe como notebook no Colab — não
+há repositório no GitHub. O notebook local está em
+`~/Documents/TEMA/Luiz_Moreira_242028735_Retinopatia_Hipertensiva.ipynb`.

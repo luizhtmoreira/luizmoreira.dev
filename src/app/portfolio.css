@@ -1,0 +1,187 @@
+/* Tema do portfólio — "Grafo"
+   Dark técnico com acento teal. O hero é um grafo navegável; o resto da
+   página herda a linguagem de nós, arestas e coordenadas. */
+
+.v3-root {
+  --bg: #06090c;
+  --bg-raised: #0c1116;
+  --bg-card: #0e141a;
+  --ink: #e8f0f2;
+  --ink-dim: #93a4ab;
+  --ink-faint: #5a6b73;
+  --rule: #18222a;
+  --rule-bright: #243440;
+  --teal: #4ee3d2;
+  --teal-dim: #1d6b64;
+  --violet: #9d8cff;
+
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.v3-root ::selection {
+  background: var(--teal);
+  color: #04070a;
+}
+
+.v3-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.v3-label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* Fundo em grade de coordenadas, bem apagado. */
+.v3-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 20%, transparent 75%);
+  opacity: 0.55;
+}
+
+/* Cartão com borda que acende no hover, como um nó selecionado. */
+.v3-card {
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  position: relative;
+  transition:
+    border-color 0.4s ease,
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.4s ease;
+}
+.v3-card:hover {
+  border-color: var(--teal-dim);
+  background: var(--bg-raised);
+  transform: translateY(-3px);
+}
+
+/* Marcas de canto: reforçam a leitura de "nó" do cartão. */
+.v3-card::before,
+.v3-card::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--teal);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.v3-card::before {
+  top: -1px;
+  left: -1px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.v3-card::after {
+  bottom: -1px;
+  right: -1px;
+  border-left: 0;
+  border-top: 0;
+}
+.v3-card:hover::before,
+.v3-card:hover::after {
+  opacity: 1;
+}
+
+.v3-chip {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  border: 1px solid var(--rule-bright);
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  color: var(--ink-dim);
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+.v3-chip:hover {
+  border-color: var(--teal-dim);
+  color: var(--teal);
+}
+
+.v3-link {
+  color: var(--teal);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+}
+.v3-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.v3-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Conector vertical da timeline de experiência. */
+.v3-trace {
+  position: relative;
+  padding-left: 2rem;
+}
+.v3-trace::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0.65rem;
+  bottom: -2.5rem;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--teal-dim), transparent);
+}
+.v3-trace:last-child::before {
+  display: none;
+}
+.v3-trace > .v3-dot {
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--teal);
+  box-shadow: 0 0 10px 1px color-mix(in srgb, var(--teal) 55%, transparent);
+}
+
+.v3-figure {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, var(--ink) 20%, var(--teal) 140%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Brilho atrás do grafo — dimensionado pela coluna que o contém. */
+.v3-glow {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: min(720px, 125%);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--teal) 13%, transparent) 0%, transparent 62%);
+  filter: blur(14px);
+}
