@@ -17,7 +17,9 @@ const mono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://luizmoreira.vercel.app";
+// Trocar por um domínio próprio quando houver — basta definir NEXT_PUBLIC_SITE_URL
+// nas variáveis de ambiente do projeto na Vercel.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://luizmoreira-dev.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
